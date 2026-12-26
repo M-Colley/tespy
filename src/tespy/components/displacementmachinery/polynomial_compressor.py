@@ -1180,10 +1180,15 @@ def generate_eta_polys_from_power_and_cooling_polys(power_poly: list, cooling_po
         _in_standard_unit(t_evap, "temperature", units),
         _in_standard_unit(t_cond, "temperature", units)
     )
+    T_sh, T_sc, frequency, swept_volume = _resolve_reference_state(
+        reference_state, T_sh, T_sc, frequency, swept_volume, units
+    )
+    # everything is in the standard units now, passing units again would
+    # convert the temperatures twice
     return generate_eta_polys_from_points(
         power_poly, cooling_poly, t_evap_grid.flatten(), t_cond_grid.flatten(),
-        fluid, reference_state, T_sh=T_sh, T_sc=T_sc, frequency=frequency,
-        swept_volume=swept_volume, units=units
+        fluid, T_sh=T_sh, T_sc=T_sc, frequency=frequency,
+        swept_volume=swept_volume
     )
 
 

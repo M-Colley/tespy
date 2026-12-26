@@ -1,6 +1,12 @@
 v0.12.5 - Under development
 +++++++++++++++++++++++++++
 
+Bug Fixes
+#########
+- :code:`generate_eta_polys_from_power_and_cooling_polys` converted the
+  temperature grid twice if :code:`units` was passed, which raised an error or
+  generated the polynomials for wrong temperatures.
+
 Documentation
 #############
 - The equations for the Darcy friction factor in the docstring of
@@ -12,3 +18,4 @@ Contributors
 ############
 - Francesco Witte (`@fwitte <https://github.com/fwitte>`__)
 - Hemavardhan Juvvi (`@hemu171 <https://github.com/hemu171>`__)
+- Mark Colley (`@M-Colley <https://github.com/M-Colley>`__)

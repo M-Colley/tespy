@@ -25,6 +25,7 @@ from tespy.components.displacementmachinery.polynomial_compressor import generat
 from tespy.components.displacementmachinery.polynomial_compressor import generate_eta_polys_from_power_and_cooling_polys
 from tespy.components.displacementmachinery.polynomial_compressor import swept_volume_from_displacement
 from tespy.tools.characteristics import EN12900Polynomial
+from tespy.tools.units import Units
 
 
 def _reference_kwargs(reference_state):
@@ -217,6 +218,24 @@ def test_generate_eta_polys_from_points(power_data, power_poly, cooling_poly, re
     )
     np.testing.assert_allclose(eta_s_points, eta_s_grid)
     np.testing.assert_allclose(eta_vol_points, eta_vol_grid)
+
+
+def test_generate_eta_polys_from_grid_with_units(power_poly, cooling_poly):
+    units = Units()
+    units.set_defaults(temperature="K")
+    t_evap = np.array([-10.0, -5.0, 0.0, 5.0])
+    t_cond = np.array([35.0, 40.0, 45.0, 50.0])
+    kwargs = dict(
+        fluid="R134a", T_sh=5, T_sc=2, frequency=50, swept_volume=1e-4
+    )
+    expected = generate_eta_polys_from_power_and_cooling_polys(
+        power_poly, cooling_poly, t_evap, t_cond, **kwargs
+    )
+    result = generate_eta_polys_from_power_and_cooling_polys(
+        power_poly, cooling_poly, t_evap + 273.15, t_cond + 273.15,
+        units=units, **kwargs
+    )
+    np.testing.assert_allclose(result, expected)
 
 
 class TestPolynomialCompressor:
